@@ -5,7 +5,7 @@
 "description" : "Node-RED node to interface with SolarEdge solar photovoltaic inverters",
 "engines":
 {
-  "node": ">=5.0.0"
+  "node": ">=10.0.0"
 },
 "repository" :
   { "type" : "git"

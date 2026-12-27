@@ -38,9 +38,10 @@ https.request = function(opts, callback) {
 function poll(command, check) {
     var node = new types.solaredge({command: command, interval: 900});
     try {
-        assert.strictEqual(options.hostname, 'monitoringapi.solaredge.com');
-        assert.strictEqual(options.method, 'GET');
-        assert.strictEqual(options.path, '/site/123/' + command + '.json?api_key=abc%26xyz');
+        assert(options instanceof URL);
+        assert.strictEqual(options.origin, 'https://monitoringapi.solaredge.com');
+        assert.strictEqual(options.pathname, '/site/123/' + command + '.json');
+        assert.strictEqual(options.search, '?api_key=abc%26xyz');
         check(node);
     } finally {
         node.close();

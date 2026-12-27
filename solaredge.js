@@ -1,6 +1,4 @@
-var https = require('https'),
-    urllib = require("url"),
-    EventEmitter = require('events').EventEmitter;
+var https = require('https');
 
 module.exports = function(RED) {
 
@@ -23,24 +21,14 @@ module.exports = function(RED) {
         node.command = n.command;
         node.timer = {};
         
-        function generateURL(command, options) {
-            var query = "";
-            for (var key in options) {
-                query += encodeURIComponent(key) + "=" + encodeURIComponent(options[key]);
-            }
-            return API_BASE + "/site/" + node.site.siteid + "/" + command + ".json" + "?" + query;
-        }
-        
         function fetchData() {
             node.timer = setTimeout(fetchData, node.interval * 1000);
 
-            var options = { api_key: node.site.apikey };
-            var url = generateURL(node.command, options);
+            var url = new URL(API_BASE);
+            url.pathname = '/site/' + node.site.siteid + '/' + node.command + '.json';
+            url.searchParams.set('api_key', node.site.apikey);
 
-            var opts = urllib.parse(url);
-            opts.method = "GET";
-
-            var request = https.request(opts, function(res) {
+            var request = https.request(url, function(res) {
                 res.setEncoding('utf8');
 
                 var msg = {};
