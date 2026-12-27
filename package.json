@@ -1,12 +1,8 @@
 {
 "name" : "node-red-contrib-solaredge",
-"version" : "0.1.0",
+"version" : "0.2.0",
 "scripts": { "test": "node test.js" },
 "description" : "Node-RED node to interface with SolarEdge solar photovoltaic inverters",
-"dependencies": {
-  "https" : "^1.0.0",
-  "urllib" : "^2.13.0"
-},
 "engines":
 {
   "node": ">=5.0.0"

@@ -48,13 +48,16 @@ function poll(command, check) {
 }
 
 try {
+    var editor = require("fs").readFileSync(__dirname + "/solaredge.html", "utf8");
     ['details', 'overview', 'currentPowerFlow', 'inventory'].forEach(function(command) {
+        assert(editor.indexOf('<option value="' + command + '">') !== -1);
         poll(command, function(node) {
             response.emit('data', '{"power":');
             assert.strictEqual(node.message, undefined);
             response.emit('data', '42}');
             response.emit('end');
             assert.deepStrictEqual(node.message, {statusCode: 200, payload: {power: 42}});
+            assert.strictEqual(node.logged, undefined);
             assert.deepStrictEqual(node.state, {});
         });
     });
