@@ -39,3 +39,7 @@ For more information on the commands, see the [SolarEdge monitoring API document
 ## License
 
 MIT
+
+## Development
+
+Run `npm test` without an API key or inverter. CI tests the declared Node.js minimum and newer runtimes with deprecation warnings treated as errors, then reruns the tests inside the npm archive. Run the Test workflow manually or push a version tag starting with `v` to retain the tested archive as a GitHub Actions artifact. Publishing is a separate step.

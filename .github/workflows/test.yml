@@ -1,0 +1,44 @@
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [10, 22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      # The plugin and its tests only use Node built-ins.
+      - run: node --throw-deprecation test.js
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check the actual npm archive outside the checkout
+        run: |
+          npm pack --ignore-scripts
+          tar -xzf node-red-contrib-solaredge-*.tgz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/package"
+          NODE_OPTIONS=--throw-deprecation npm test
+      - uses: actions/upload-artifact@v6
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: node-red-contrib-solaredge
+          path: node-red-contrib-solaredge-*.tgz
+          if-no-files-found: error
